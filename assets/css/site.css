@@ -102,6 +102,7 @@ a {
 .brand img {
   width: 184px;
   height: auto;
+  mix-blend-mode: multiply;
 }
 
 .primary-nav {
@@ -809,7 +810,7 @@ figure {
 .footer-brand img {
   width: 174px;
   margin-bottom: 1.1rem;
-  filter: brightness(0) invert(1);
+  filter: none;
 }
 
 .footer-brand p,

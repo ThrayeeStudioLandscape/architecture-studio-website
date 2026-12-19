@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thrayee-studio.vercel.app/sitemap.xml
+Sitemap: https://architecture-studio-website-nine.vercel.app/sitemap.xml
