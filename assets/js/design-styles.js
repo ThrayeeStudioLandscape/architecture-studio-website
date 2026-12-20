@@ -1,72 +1,65 @@
 (function () {
   const assetBase = document.body.dataset.assetBase || "../../";
-  const projectImage = (file) => `${assetBase}assets/images/projects/${file}`;
-
-  const architectureImages = [
-    "white-box-house.png",
-    "brick-house.png",
-    "cantilevered-house.png",
-    "courtyard-bungalow.png",
-    "courtyard-house.png",
-    "floating-pavilion.png",
-    "glass-facade.png",
-    "glass-pavilion.png",
-    "haveli-house.png",
-    "heritage-home.png",
-    "minimal-living-room.png",
-    "raw-studio.png",
-    "steel-frame-workshop.png",
-    "timber-frame-house.png",
-    "wabi-house.png"
-  ].map(projectImage);
-
-  const interiorImages = [
-    "minimal-living-room.png",
-    "warm-interior.png",
-    "stone-kitchen.png",
-    "master-suite.png",
-    "nordic-loft.png",
-    "studio-loft.png",
-    "designer-bathroom.png",
-    "eclectic-apartment.png",
-    "eclectic-retreat.png",
-    "wabi-sabi-residence.png"
-  ].map(projectImage);
-
-  const landscapeImages = [
-    "garden-villa.png",
-    "geometric-garden.png",
-    "geometric-plaza.png",
-    "hero-garden.png",
-    "nordic-garden.png",
-    "poolside-pavilion.png",
-    "wildflower-meadow.png",
-    "wabi-sabi-residence.png",
-    "eclectic-retreat.png"
-  ].map(projectImage);
+  const styleFolder = (discipline, slug) => {
+    const folders = {
+      "modern-architecture": "modern",
+      "contemporary-architecture": "contemporary",
+      "minimalist-architecture": "minimalist",
+      "japanese-architecture": "japanese",
+      "traditional-indian-architecture": "traditional-indian",
+      "mediterranean-architecture": "mediterranean",
+      "tropical-architecture": "tropical",
+      "classical-architecture": "classical",
+      "neoclassical-architecture": "neoclassical",
+      "industrial-architecture": "industrial",
+      "modern-interior": "modern",
+      "contemporary-interior": "contemporary",
+      "minimalist-interior": "minimalist",
+      "japandi-interior": "japandi",
+      "scandinavian-interior": "scandinavian",
+      "industrial-interior": "industrial",
+      "traditional-indian-interior": "traditional-indian",
+      "mediterranean-interior": "mediterranean",
+      "mid-century-modern-interior": "mid-century-modern",
+      "luxury-contemporary-interior": "luxury-contemporary",
+      "japanese-zen-garden": "japanese-zen",
+      "contemporary-minimalist-landscape": "contemporary-minimalist",
+      "traditional-indian-garden": "traditional-indian",
+      "courtyard-landscape": "courtyard",
+      "resort-style-landscape": "resort",
+      "tropical-landscape": "tropical",
+      "mediterranean-landscape": "mediterranean",
+      "formal-landscape": "formal",
+      "naturalistic-landscape": "naturalistic",
+      "sustainable-landscape": "sustainable"
+    };
+    const folder = folders[slug] || slug.replace(`${discipline}-`, "");
+    return `${assetBase}assets/images/design-styles/${discipline}/${folder}/`;
+  };
+  const missingImage = `${assetBase}assets/images/design-styles/placeholder.svg`;
 
   const disciplines = {
     architecture: {
       name: "Architecture",
       singular: "Architecture",
       intro: "Explore the forms, histories and spatial ideas that shape architecture.",
-      image: architectureImages[0]
+      image: missingImage
     },
     interior: {
       name: "Interior Design",
       singular: "Interior",
       intro: "Explore atmospheres, materials and spatial choices that shape interiors.",
-      image: interiorImages[0]
+      image: missingImage
     },
     landscape: {
       name: "Landscape Architecture",
       singular: "Landscape",
       intro: "Explore planting, terrain, water and circulation across outdoor spaces.",
-      image: landscapeImages[0]
+      image: missingImage
     }
   };
 
-  const style = (discipline, slug, name, tagline, intro, origin, philosophy, distinctions, experience, characteristics, materials, applications, related, imageIndexes) => ({
+  const style = (discipline, slug, name, tagline, intro, origin, philosophy, distinctions, experience, characteristics, materials, applications, related) => ({
     discipline,
     slug,
     name,
@@ -80,11 +73,7 @@
     materials,
     applications,
     related,
-    images: (discipline === "architecture" ? architectureImages : discipline === "interior" ? interiorImages : landscapeImages)
-      .filter((_, index) => imageIndexes.includes(index))
-      .concat((discipline === "architecture" ? architectureImages : discipline === "interior" ? interiorImages : landscapeImages).slice(0, 6))
-      .filter((value, index, array) => array.indexOf(value) === index)
-      .slice(0, 6)
+    folder: styleFolder(discipline, slug)
   });
 
   const architectureCharacteristic = (massing, planning, facade, openings, roof, outdoors) => [
@@ -174,6 +163,23 @@
     return discipline === "architecture" ? "architecture" : discipline === "interior" ? "interior" : "landscape";
   }
 
+  async function loadStyleImages(item) {
+    try {
+      const manifestResponse = await fetch(`${item.folder}manifest.json`, { cache: "no-cache" });
+      if (!manifestResponse.ok) return [];
+      const manifest = await manifestResponse.json();
+      return Array.isArray(manifest.images)
+        ? manifest.images.filter((image) => typeof image.filename === "string" && typeof image.status === "string" && image.status === "approved")
+        : [];
+    } catch (_error) {
+      return [];
+    }
+  }
+
+  function imageUrl(item, filename) {
+    return filename ? `${item.folder}${filename}` : missingImage;
+  }
+
   function renderLanding() {
     const root = document.querySelector("[data-style-landing]");
     if (!root) return;
@@ -193,17 +199,27 @@
     if (!root) return;
     const discipline = root.dataset.styleLibrary;
     const items = allStyles.filter((item) => item.discipline === discipline);
-    root.innerHTML = items.map((item, index) => `<a class="style-card" href="./${item.slug}/">
-      <div class="style-card__image"><img src="${item.images[0]}" alt="${escapeHtml(item.name)} design reference" loading="${index < 4 ? "eager" : "lazy"}"></div>
+    root.innerHTML = items.map((item, index) => `<a class="style-card" href="./${item.slug}/" data-library-style="${item.slug}">
+      <div class="style-card__image"><img src="${missingImage}" alt="${escapeHtml(item.name)} design reference awaiting approved imagery" loading="${index < 4 ? "eager" : "lazy"}"></div>
       <div class="style-card__copy">
         <span class="style-card__number">${String(index + 1).padStart(2, "0")} / ${escapeHtml(disciplines[discipline].name)}</span>
         <h2>${escapeHtml(item.name)}</h2>
         <p>${escapeHtml(item.tagline)}</p>
       </div>
     </a>`).join("");
+    root.querySelectorAll("[data-library-style]").forEach(async (card) => {
+      const item = items.find((candidate) => candidate.slug === card.dataset.libraryStyle);
+      if (!item) return;
+      const images = await loadStyleImages(item);
+      const image = card.querySelector("img");
+      if (image && images[0]) {
+        image.src = imageUrl(item, images[0].filename);
+        image.alt = images[0].alt || `${item.name} design reference`;
+      }
+    });
   }
 
-  function renderDetail() {
+  async function renderDetail() {
     const root = document.querySelector("[data-style-detail]");
     if (!root) return;
     const slug = root.dataset.styleDetail;
@@ -211,6 +227,16 @@
     if (!item) {
       root.innerHTML = `<section class="section"><div class="container"><h1>Style not found</h1><p><a href="../">Return to the style library</a></p></div></section>`;
       return;
+    }
+
+    const images = await loadStyleImages(item);
+    const heroImage = images[0] ? imageUrl(item, images[0].filename) : missingImage;
+    const galleryImages = images.map((image) => ({
+      ...image,
+      url: imageUrl(item, image.filename)
+    }));
+    if (!galleryImages.length) {
+      galleryImages.push({ url: missingImage, alt: `${item.name} reference imagery awaiting review`, filename: "placeholder.svg" });
     }
 
     document.title = `${item.name} | ${disciplines[item.discipline].name} | Thrayee Studio Hyderabad`;
@@ -227,7 +253,7 @@
 
     root.innerHTML = `
       <section class="style-detail-hero">
-        <img class="style-detail-hero__image" src="${item.images[0]}" alt="${escapeHtml(item.name)} design reference" fetchpriority="high">
+        <img class="style-detail-hero__image" src="${heroImage}" alt="${escapeHtml(images[0]?.alt || `${item.name} reference imagery awaiting review`)}" fetchpriority="high">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../">Home</a><span>/</span><a href="../../">Design Styles</a><span>/</span><a href="${libraryUrl}">${escapeHtml(disciplineLabel)}</a></nav>
           <p class="eyebrow" style="color:rgba(255,255,255,.78)">${escapeHtml(disciplineLabel)}</p>
@@ -268,7 +294,7 @@
           <h2>Spatial and material references</h2>
           <p class="style-reference-note">The images below are general design references selected for the language described on this page. They are not presented as completed Thrayee Studio projects.</p>
           <div class="style-gallery">
-            ${item.images.map((image, index) => `<button type="button" data-style-image="${escapeHtml(image)}" aria-label="Enlarge reference image ${index + 1}"><img src="${image}" alt="${escapeHtml(item.name)} design reference ${index + 1}" loading="${index < 2 ? "eager" : "lazy"}"></button>`).join("")}
+            ${galleryImages.map((image, index) => `<button type="button" data-style-image="${escapeHtml(image.url)}" aria-label="Enlarge reference image ${index + 1}"><img src="${image.url}" alt="${escapeHtml(image.alt || `${item.name} design reference ${index + 1}`)}" loading="${index < 2 ? "eager" : "lazy"}"></button>`).join("")}
           </div>
         </div>
       </section>

@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "scripts": {
+    "audit:design-styles": "node audit-design-styles.js"
+  }
+}
