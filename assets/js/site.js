@@ -234,9 +234,9 @@ if (projectGrid) {
       images: [
         `${base}/LandScape/STMT gated community/8e281616-123a-4857-b406-a2ec0f70a5a1.png`,
         `${base}/LandScape/STMT gated community/4549bead-8594-468f-ad7c-e4ae109c7481.png`,
-        `${base}/LandScape/STMT gated community/9684d1d2-123a-4857-b406-a2ec0f70a5a1.png`,
+        `${base}/LandScape/STMT gated community/9684d1d2-96f5-47b1-a612-c9d7d0b9483d.png`,
         `${base}/LandScape/STMT gated community/AdobeExpressPhotos_062a81e340574ce8916b2381a4866794_CopyEdited.png`,
-        `${base}/LandScape/STMT gated community/db6bcdc3-87f0-4d1e-8c82-881a76ad49e9.png`,
+        `${base}/LandScape/STMT gated community/db6bcdc3-87f0-4d1e-8c80-881a76ad49e9.png`,
         `${base}/LandScape/STMT gated community/ef375654-7535-462a-b8d1-2aa4913cc692.png`
       ]
     }
@@ -264,7 +264,7 @@ if (projectGrid) {
           <p>Selected photographs from the completed project portfolio.</p>
         </div>
         <div class="project-detail__gallery">
-          ${project.images.map((image, index) => `<img src="${encodePath(image)}" alt="${project.title}, view ${index + 1}" loading="lazy" decoding="async">`).join("")}
+          ${project.images.slice(1).map((image, index) => `<img src="${encodePath(image)}" alt="${project.title}, view ${index + 2}" loading="lazy" decoding="async">`).join("")}
         </div>
       </article>
     `;

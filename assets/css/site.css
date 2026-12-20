@@ -542,6 +542,11 @@ h3 {
   text-align: center;
 }
 
+.project-grid[hidden],
+.project-empty[hidden] {
+  display: none !important;
+}
+
 .project-dialog {
   width: min(1120px, calc(100vw - 3rem));
   max-height: calc(100vh - 3rem);
@@ -1371,7 +1376,7 @@ figure {
   }
 
   .primary-nav {
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
   .primary-nav a {
