@@ -1,0 +1,212 @@
+{
+  "modern-architecture": {
+    "category": "architecture",
+    "name": "Modern Architecture",
+    "hero": "architecture/modern/Modern.jpeg",
+    "gallery": [],
+    "alt": "Modern geometric residence with crisp concrete planes and expansive glazing"
+  },
+  "contemporary-architecture": {
+    "category": "architecture",
+    "name": "Contemporary Architecture",
+    "hero": "architecture/contemporary/Contemporary.jpeg",
+    "gallery": [],
+    "alt": "Contemporary residence with flowing curved forms and integrated landscape"
+  },
+  "minimalist-architecture": {
+    "category": "architecture",
+    "name": "Minimalist Architecture",
+    "hero": "architecture/minimalist/Minimalist.jpeg",
+    "gallery": [],
+    "alt": "Minimalist white residence composed of simple volumes and restrained details"
+  },
+  "japanese-architecture": {
+    "category": "architecture",
+    "name": "Japanese Architecture",
+    "hero": "architecture/japanese/Japanese.jpeg",
+    "gallery": [],
+    "alt": "Japanese-inspired timber residence arranged around a quiet courtyard garden"
+  },
+  "traditional-indian-architecture": {
+    "category": "architecture",
+    "name": "Traditional Indian Architecture",
+    "hero": "architecture/traditional-indian/Traditional.jpeg",
+    "gallery": [],
+    "alt": "Traditional Indian haveli courtyard with carved stone and ornamental details"
+  },
+  "mediterranean-architecture": {
+    "category": "architecture",
+    "name": "Mediterranean Architecture",
+    "hero": "architecture/mediterranean/Mediterranean.jpeg",
+    "gallery": [],
+    "alt": "Mediterranean residence with white stucco, arched openings and drought-tolerant planting"
+  },
+  "tropical-architecture": {
+    "category": "architecture",
+    "name": "Tropical Architecture",
+    "hero": "architecture/tropical/Tropical.jpeg",
+    "gallery": [],
+    "alt": "Tropical modern residence with deep shade, timber and lush garden connections"
+  },
+  "classical-architecture": {
+    "category": "architecture",
+    "name": "Classical Architecture",
+    "hero": "architecture/classical/Classical.jpeg",
+    "gallery": [],
+    "alt": "Classical facade with symmetrical composition, columns and a pediment"
+  },
+  "neoclassical-architecture": {
+    "category": "architecture",
+    "name": "Neoclassical Architecture",
+    "hero": "architecture/neoclassical/Neoclassical.jpeg",
+    "gallery": [],
+    "alt": "Neoclassical residence with balanced facade, refined mouldings and formal entry"
+  },
+  "industrial-architecture": {
+    "category": "architecture",
+    "name": "Industrial Architecture",
+    "hero": "architecture/industrial/Industrial.jpeg",
+    "gallery": [],
+    "alt": "Industrial-influenced architectural space with exposed structural timber, masonry and steel-framed glazing"
+  },
+  "modern-interior": {
+    "category": "interior",
+    "name": "Modern Interior",
+    "hero": "interior/modern/Modern.jpeg",
+    "gallery": [],
+    "alt": "Modern living room with clean-lined furniture, warm timber and large windows"
+  },
+  "contemporary-interior": {
+    "category": "interior",
+    "name": "Contemporary Interior",
+    "hero": "interior/contemporary/Contemporary.jpeg",
+    "gallery": [],
+    "alt": "Contemporary living room with sculptural seating and layered warm lighting"
+  },
+  "minimalist-interior": {
+    "category": "interior",
+    "name": "Minimalist Interior",
+    "hero": "interior/minimalist/Minimalist.jpeg",
+    "gallery": [],
+    "alt": "Minimalist living room with restrained furnishings and soft natural light"
+  },
+  "japandi-interior": {
+    "category": "interior",
+    "name": "Japandi Interior",
+    "hero": "interior/japandi/Japandi.jpeg",
+    "gallery": [],
+    "alt": "Japandi living room combining low Japanese-inspired furniture and Scandinavian warmth"
+  },
+  "scandinavian-interior": {
+    "category": "interior",
+    "name": "Scandinavian Interior",
+    "hero": "interior/scandinavian/Scandinavian.jpeg",
+    "gallery": [],
+    "alt": "Scandinavian interior with pale timber furniture and soft daylight"
+  },
+  "industrial-interior": {
+    "category": "interior",
+    "name": "Industrial Interior",
+    "hero": "interior/industrial/Industrial.jpeg",
+    "gallery": [],
+    "alt": "Industrial loft living room with exposed brick, steel-framed windows and metal lighting"
+  },
+  "traditional-indian-interior": {
+    "category": "interior",
+    "name": "Traditional Indian Interior",
+    "hero": "interior/traditional-indian/Traditional.jpeg",
+    "gallery": [],
+    "alt": "Traditional Indian living room with carved woodwork, patterned textiles and warm finishes"
+  },
+  "mediterranean-interior": {
+    "category": "interior",
+    "name": "Mediterranean Interior",
+    "hero": "interior/mediterranean/Mediterranean.jpeg",
+    "gallery": [],
+    "alt": "Mediterranean interior with arched openings, plaster finishes and natural materials"
+  },
+  "mid-century-modern-interior": {
+    "category": "interior",
+    "name": "Mid-century Modern Interior",
+    "hero": "interior/mid-century-modern/Mid-century.jpeg",
+    "gallery": [],
+    "alt": "Mid-century modern living room with walnut furniture and sculptural lighting"
+  },
+  "luxury-contemporary-interior": {
+    "category": "interior",
+    "name": "Luxury Contemporary Interior",
+    "hero": "interior/luxury-contemporary/LuxuryContemporary.jpeg",
+    "gallery": [],
+    "alt": "Luxury contemporary living room with tailored furnishings and refined stone finishes"
+  },
+  "tropical-landscape": {
+    "category": "landscape",
+    "name": "Tropical Landscape",
+    "hero": "landscape/tropical/Tropical.jpeg",
+    "gallery": [],
+    "alt": "Tropical garden with layered foliage, palms, a shaded path and water"
+  },
+  "japanese-zen-garden": {
+    "category": "landscape",
+    "name": "Japanese Zen Garden",
+    "hero": "landscape/japanese-zen/JapaneseZen.jpeg",
+    "gallery": [],
+    "alt": "Japanese Zen garden with raked gravel, moss-covered stones and a sculptural maple"
+  },
+  "mediterranean-landscape": {
+    "category": "landscape",
+    "name": "Mediterranean Landscape",
+    "hero": "landscape/mediterranean/Mediterranean.jpeg",
+    "gallery": [],
+    "alt": "Mediterranean garden with olive trees, gravel paths and drought-tolerant planting"
+  },
+  "contemporary-minimalist-landscape": {
+    "category": "landscape",
+    "name": "Contemporary Minimalist Landscape",
+    "hero": "landscape/contemporary-minimalist/ContemporaryMinimalist.jpeg",
+    "gallery": [],
+    "alt": "Contemporary minimalist garden with geometric paving and restrained planting"
+  },
+  "formal-landscape": {
+    "category": "landscape",
+    "name": "Formal Landscape",
+    "hero": "landscape/formal/Formal.jpeg",
+    "gallery": [],
+    "alt": "Formal garden with symmetrical hedges, axial paths and a central fountain"
+  },
+  "naturalistic-landscape": {
+    "category": "landscape",
+    "name": "Naturalistic Landscape",
+    "hero": "landscape/naturalistic/Naturalistic.jpeg",
+    "gallery": [],
+    "alt": "Naturalistic meadow garden with informal paths and seasonal planting"
+  },
+  "traditional-indian-garden": {
+    "category": "landscape",
+    "name": "Traditional Indian Garden",
+    "hero": "landscape/traditional-indian/Traditional.jpeg",
+    "gallery": [],
+    "alt": "Traditional Indian courtyard garden with pavilion, water and symmetrical planting"
+  },
+  "courtyard-landscape": {
+    "category": "landscape",
+    "name": "Courtyard Landscape",
+    "hero": "landscape/courtyard/Courtyard.jpeg",
+    "gallery": [],
+    "alt": "Residential courtyard garden with a central tree and surrounding paved paths"
+  },
+  "resort-style-landscape": {
+    "category": "landscape",
+    "name": "Resort-style Landscape",
+    "hero": "landscape/resort/Resort.jpeg",
+    "gallery": [],
+    "alt": "Resort garden with a swimming pool, palms and shaded outdoor seating"
+  },
+  "sustainable-landscape": {
+    "category": "landscape",
+    "name": "Sustainable Landscape",
+    "hero": "landscape/sustainable/Sustainable.jpeg",
+    "gallery": [],
+    "alt": "Water-sensitive landscape with native planting and a rain garden"
+  }
+}

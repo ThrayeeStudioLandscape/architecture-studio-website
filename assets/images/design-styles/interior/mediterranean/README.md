@@ -1,8 +1,5 @@
-﻿# interior/mediterranean
+# Mediterranean Interior image folder
 
-No approved reference images have been collected for this style yet.
+Mapped image: Mediterranean.jpeg
 
-Upload approved photographs into this folder and add their filenames and source information to manifest.json.
-
-Required fields: filename, alt, status, source_url, source, creator, license, attribution, downloaded, and intended_use.
-
+The website image mapping is maintained in ssets/images/design-styles/manifest.json. Update that central file when replacing the hero or adding gallery images. The current file was supplied by the site owner; source and licence details were not provided and should be confirmed before external republication.

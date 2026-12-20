@@ -1,42 +1,15 @@
 (function () {
   const assetBase = document.body.dataset.assetBase || "../../";
-  const styleFolder = (discipline, slug) => {
-    const folders = {
-      "modern-architecture": "modern",
-      "contemporary-architecture": "contemporary",
-      "minimalist-architecture": "minimalist",
-      "japanese-architecture": "japanese",
-      "traditional-indian-architecture": "traditional-indian",
-      "mediterranean-architecture": "mediterranean",
-      "tropical-architecture": "tropical",
-      "classical-architecture": "classical",
-      "neoclassical-architecture": "neoclassical",
-      "industrial-architecture": "industrial",
-      "modern-interior": "modern",
-      "contemporary-interior": "contemporary",
-      "minimalist-interior": "minimalist",
-      "japandi-interior": "japandi",
-      "scandinavian-interior": "scandinavian",
-      "industrial-interior": "industrial",
-      "traditional-indian-interior": "traditional-indian",
-      "mediterranean-interior": "mediterranean",
-      "mid-century-modern-interior": "mid-century-modern",
-      "luxury-contemporary-interior": "luxury-contemporary",
-      "japanese-zen-garden": "japanese-zen",
-      "contemporary-minimalist-landscape": "contemporary-minimalist",
-      "traditional-indian-garden": "traditional-indian",
-      "courtyard-landscape": "courtyard",
-      "resort-style-landscape": "resort",
-      "tropical-landscape": "tropical",
-      "mediterranean-landscape": "mediterranean",
-      "formal-landscape": "formal",
-      "naturalistic-landscape": "naturalistic",
-      "sustainable-landscape": "sustainable"
-    };
-    const folder = folders[slug] || slug.replace(`${discipline}-`, "");
-    return `${assetBase}assets/images/design-styles/${discipline}/${folder}/`;
-  };
   const missingImage = `${assetBase}assets/images/design-styles/placeholder.svg`;
+  const imageManifestRequest = fetch(`${assetBase}assets/images/design-styles/manifest.json`, { cache: "no-cache" })
+    .then((response) => {
+      if (!response.ok) throw new Error(`Image manifest request failed: ${response.status}`);
+      return response.json();
+    })
+    .catch((error) => {
+      console.error("Unable to load design style image manifest.", error);
+      return {};
+    });
 
   const disciplines = {
     architecture: {
@@ -72,8 +45,7 @@
     characteristics,
     materials,
     applications,
-    related,
-    folder: styleFolder(discipline, slug)
+    related
   });
 
   const architectureCharacteristic = (massing, planning, facade, openings, roof, outdoors) => [
@@ -164,20 +136,16 @@
   }
 
   async function loadStyleImages(item) {
-    try {
-      const manifestResponse = await fetch(`${item.folder}manifest.json`, { cache: "no-cache" });
-      if (!manifestResponse.ok) return [];
-      const manifest = await manifestResponse.json();
-      return Array.isArray(manifest.images)
-        ? manifest.images.filter((image) => typeof image.filename === "string" && typeof image.status === "string" && image.status === "approved")
-        : [];
-    } catch (_error) {
-      return [];
-    }
+    const manifest = await imageManifestRequest;
+    const entry = manifest[item.slug];
+    if (!entry || typeof entry.hero !== "string") return [];
+    return [entry.hero, ...(Array.isArray(entry.gallery) ? entry.gallery : [])]
+      .filter((imagePath) => typeof imagePath === "string")
+      .map((imagePath) => ({ path: imagePath, alt: entry.alt || `${item.name} design reference` }));
   }
 
-  function imageUrl(item, filename) {
-    return filename ? `${item.folder}${filename}` : missingImage;
+  function imageUrl(image) {
+    return image ? `${assetBase}assets/images/design-styles/${image.path}` : missingImage;
   }
 
   function renderLanding() {
@@ -185,13 +153,23 @@
     if (!root) return;
     root.innerHTML = ["architecture", "interior", "landscape"].map((discipline, index) => {
       const info = disciplines[discipline];
-      return `<a class="style-landing-card" href="./${disciplineRoot(discipline)}/">
+      return `<a class="style-landing-card" href="./${disciplineRoot(discipline)}/" data-landing-discipline="${discipline}">
         <div class="style-landing-card__image"><img src="${info.image}" alt="${escapeHtml(info.name)} design styles" loading="${index === 0 ? "eager" : "lazy"}"></div>
         <span class="style-landing-card__number">${String(index + 1).padStart(2, "0")} / Disciplines</span>
         <h2>${escapeHtml(info.name)}</h2>
         <p>${escapeHtml(info.intro)}</p>
       </a>`;
     }).join("");
+    root.querySelectorAll("[data-landing-discipline]").forEach(async (card) => {
+      const item = allStyles.find((candidate) => candidate.discipline === card.dataset.landingDiscipline);
+      if (!item) return;
+      const images = await loadStyleImages(item);
+      const image = card.querySelector("img");
+      if (image && images[0]) {
+        image.src = imageUrl(images[0]);
+        image.alt = images[0].alt;
+      }
+    });
   }
 
   function renderLibrary() {
@@ -213,8 +191,8 @@
       const images = await loadStyleImages(item);
       const image = card.querySelector("img");
       if (image && images[0]) {
-        image.src = imageUrl(item, images[0].filename);
-        image.alt = images[0].alt || `${item.name} design reference`;
+        image.src = imageUrl(images[0]);
+        image.alt = images[0].alt;
       }
     });
   }
@@ -230,14 +208,11 @@
     }
 
     const images = await loadStyleImages(item);
-    const heroImage = images[0] ? imageUrl(item, images[0].filename) : missingImage;
-    const galleryImages = images.map((image) => ({
+    const heroImage = images[0] ? imageUrl(images[0]) : missingImage;
+    const galleryImages = images.slice(1).map((image) => ({
       ...image,
-      url: imageUrl(item, image.filename)
+      url: imageUrl(image)
     }));
-    if (!galleryImages.length) {
-      galleryImages.push({ url: missingImage, alt: `${item.name} reference imagery awaiting review`, filename: "placeholder.svg" });
-    }
 
     document.title = `${item.name} | ${disciplines[item.discipline].name} | Thrayee Studio Hyderabad`;
     const description = document.querySelector('meta[name="description"]');
@@ -288,7 +263,7 @@
           </div>
         </div>
       </section>
-      <section class="section">
+      ${galleryImages.length ? `<section class="section">
         <div class="container">
           <p class="eyebrow">Design references</p>
           <h2>Spatial and material references</h2>
@@ -297,7 +272,7 @@
             ${galleryImages.map((image, index) => `<button type="button" data-style-image="${escapeHtml(image.url)}" aria-label="Enlarge reference image ${index + 1}"><img src="${image.url}" alt="${escapeHtml(image.alt || `${item.name} design reference ${index + 1}`)}" loading="${index < 2 ? "eager" : "lazy"}"></button>`).join("")}
           </div>
         </div>
-      </section>
+      </section>` : ""}
       <section class="section section--tint">
         <div class="container">
           <p class="eyebrow">Where this style works</p>
@@ -324,10 +299,10 @@
           <a class="button button--light" href="../../../contact/">Discuss Your Project →</a>
         </div>
       </section>
-      <dialog class="style-lightbox" data-style-lightbox aria-label="Enlarged design reference">
+      ${galleryImages.length ? `<dialog class="style-lightbox" data-style-lightbox aria-label="Enlarged design reference">
         <button type="button" data-style-lightbox-close aria-label="Close enlarged image">Close</button>
         <img src="" alt="" data-style-lightbox-image>
-      </dialog>
+      </dialog>` : ""}
     `;
 
     const dialog = root.querySelector("[data-style-lightbox]");

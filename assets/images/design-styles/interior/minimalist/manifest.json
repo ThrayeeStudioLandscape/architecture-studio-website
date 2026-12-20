@@ -1,3 +1,16 @@
 {
-  "images": []
+  "images": [
+    {
+      "filename": "Minimalist.jpeg",
+      "alt": "Minimalist living room with restrained furnishings and soft natural light",
+      "status": "approved",
+      "source_url": "",
+      "source": "User-provided upload",
+      "creator": "Not supplied",
+      "license": "Not supplied; verify usage rights",
+      "attribution": "Not supplied",
+      "downloaded": "Not recorded",
+      "intended_use": "Design-style reference on the Thrayee Studio website"
+    }
+  ]
 }

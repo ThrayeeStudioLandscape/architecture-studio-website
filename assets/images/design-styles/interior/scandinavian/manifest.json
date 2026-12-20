@@ -1,3 +1,16 @@
 {
-  "images": []
+  "images": [
+    {
+      "filename": "Scandinavian.jpeg",
+      "alt": "Scandinavian interior with pale timber furniture and soft daylight",
+      "status": "approved",
+      "source_url": "",
+      "source": "User-provided upload",
+      "creator": "Not supplied",
+      "license": "Not supplied; verify usage rights",
+      "attribution": "Not supplied",
+      "downloaded": "Not recorded",
+      "intended_use": "Design-style reference on the Thrayee Studio website"
+    }
+  ]
 }
