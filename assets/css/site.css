@@ -290,6 +290,18 @@ h3 {
   color: var(--green-dark);
 }
 
+.button--hero-primary {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--green-dark);
+}
+
+.button--hero-primary:hover {
+  border-color: var(--paper-deep);
+  background: var(--paper-deep);
+  color: var(--green-dark);
+}
+
 .button--outline {
   background: transparent;
   color: var(--green);
@@ -1376,11 +1388,15 @@ figure {
   }
 
   .primary-nav {
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
 
   .primary-nav a {
-    font-size: 0.68rem;
+    font-size: 0.62rem;
+  }
+
+  .primary-nav .nav-cta {
+    padding: 0.6rem;
   }
 
   .project-grid,
@@ -1620,6 +1636,52 @@ figure {
   .portfolio-viewer {
     height: 68vh;
     min-height: 420px;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 700px) {
+  .header-inner {
+    min-height: 74px;
+  }
+
+  .brand img {
+    width: 160px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .primary-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.35rem 1.125rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .primary-nav.is-open {
+    display: grid;
+  }
+
+  .primary-nav a {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.75rem;
+  }
+
+  .primary-nav .nav-cta {
+    margin-top: 0.8rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--green);
+    text-align: center;
   }
 }
 

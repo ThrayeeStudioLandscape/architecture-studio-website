@@ -22,4 +22,4 @@ Thrayee Studio is an architecture, interior design, and landscape design studio 
 
 - Phone: +91 96769 43498
 - Email: shruthi@thrayeestudio.com
-- Address: 603, Prabhath Signature, HMT Shathavahana Colony, Kukatpally, Hyderabad, Telangana, India
+- Address: FCW2+VGC, Kalamandir Ln, Hmt Sathavahana Nagar, Kukatpally, Hyderabad, Telangana 500072

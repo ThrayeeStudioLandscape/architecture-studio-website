@@ -41,7 +41,7 @@ if (typeof modelContext?.registerTool === "function") {
       const information = {
         studio: "Thrayee Studio is an architecture, interior design, and landscape design studio based in Hyderabad, India.",
         services: "Thrayee Studio offers architecture, interior design, and landscape design services for residential and commercial projects.",
-        contact: "Phone: +91 96769 43498. Email: shruthi@thrayeestudio.com. Address: 603, Prabhath Signature, HMT Shathavahana Colony, Kukatpally, Hyderabad.",
+        contact: "Phone: +91 96769 43498. Email: shruthi@thrayeestudio.com. Address: FCW2+VGC, Kalamandir Ln, Hmt Sathavahana Nagar, Kukatpally, Hyderabad, Telangana 500072.",
         pages: "About: https://thrayeestudio.com/about-thrayee-studio/. Projects: https://thrayeestudio.com/projects/. Services: https://thrayeestudio.com/services/. Portfolio: https://thrayeestudio.com/portfolio/. Contact: https://thrayeestudio.com/contact/."
       };
 
