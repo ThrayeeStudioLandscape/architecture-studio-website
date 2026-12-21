@@ -19,7 +19,7 @@ const information = {
   studio: "Thrayee Studio is an architecture, interior design, and landscape design studio based in Hyderabad, India.",
   services: "Thrayee Studio offers architecture, interior design, and landscape design services for residential and commercial projects.",
   contact: "Phone: +91 96769 43498. Email: shruthi@thrayeestudio.com. Address: FCW2+VGC, Kalamandir Ln, Hmt Sathavahana Nagar, Kukatpally, Hyderabad, Telangana 500072.",
-  pages: "About: https://thrayeestudio.com/about-thrayee-studio/. Projects: https://thrayeestudio.com/projects/. Services: https://thrayeestudio.com/services/. Portfolio: https://thrayeestudio.com/portfolio/. Contact: https://thrayeestudio.com/contact/."
+  pages: "About: https://thrayeestudio.com/about-thrayee-studio/. Services: https://thrayeestudio.com/services/. Architecture design: https://thrayeestudio.com/services/architecture-design-hyderabad/. Interior design: https://thrayeestudio.com/services/interior-design-hyderabad/. Landscape design: https://thrayeestudio.com/services/landscape-design-hyderabad/. Design and execution: https://thrayeestudio.com/services/design-and-execution/. Projects: https://thrayeestudio.com/projects/. Jubilee Hills penthouse: https://thrayeestudio.com/projects/jubilee-hills-penthouse/. Aparna Zenith 4BHK: https://thrayeestudio.com/projects/aparna-zenith/. Gulmohar Residency: https://thrayeestudio.com/projects/gulmohar-residency/. Portfolio: https://thrayeestudio.com/portfolio/. Contact: https://thrayeestudio.com/contact/."
 };
 
 function rpcResult(id, result) {

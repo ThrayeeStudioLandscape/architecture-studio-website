@@ -42,7 +42,7 @@ if (typeof modelContext?.registerTool === "function") {
         studio: "Thrayee Studio is an architecture, interior design, and landscape design studio based in Hyderabad, India.",
         services: "Thrayee Studio offers architecture, interior design, and landscape design services for residential and commercial projects.",
         contact: "Phone: +91 96769 43498. Email: shruthi@thrayeestudio.com. Address: FCW2+VGC, Kalamandir Ln, Hmt Sathavahana Nagar, Kukatpally, Hyderabad, Telangana 500072.",
-        pages: "About: https://thrayeestudio.com/about-thrayee-studio/. Projects: https://thrayeestudio.com/projects/. Services: https://thrayeestudio.com/services/. Portfolio: https://thrayeestudio.com/portfolio/. Contact: https://thrayeestudio.com/contact/."
+        pages: "About: https://thrayeestudio.com/about-thrayee-studio/. Services: https://thrayeestudio.com/services/. Architecture design: https://thrayeestudio.com/services/architecture-design-hyderabad/. Interior design: https://thrayeestudio.com/services/interior-design-hyderabad/. Landscape design: https://thrayeestudio.com/services/landscape-design-hyderabad/. Design and execution: https://thrayeestudio.com/services/design-and-execution/. Projects: https://thrayeestudio.com/projects/. Jubilee Hills penthouse: https://thrayeestudio.com/projects/jubilee-hills-penthouse/. Aparna Zenith 4BHK: https://thrayeestudio.com/projects/aparna-zenith/. Gulmohar Residency: https://thrayeestudio.com/projects/gulmohar-residency/. Portfolio: https://thrayeestudio.com/portfolio/. Contact: https://thrayeestudio.com/contact/."
       };
 
       return {
@@ -68,12 +68,14 @@ if (projectGrid) {
   const projects = [
     {
       title: "Ashish — Jubilee Hills Pent House",
+      slug: "jubilee-hills-penthouse",
       category: "interior",
       type: "Pent house interior",
       images: numbered("Interior", "Ashish Jubilee Hills Pent House", 10, "jpeg")
     },
     {
       title: "Aparna Zenith — 4BHK Flat",
+      slug: "aparna-zenith-4bhk",
       category: "interior",
       type: "Apartment interior",
       images: numbered("Interior", "Aparna Zenith 4BHK Flat", 21, "jpg", [9])
@@ -145,6 +147,7 @@ if (projectGrid) {
     },
     {
       title: "GMR — Gulmohar Residency",
+      slug: "gulmohar-residency",
       category: "landscape",
       type: "Residential landscape",
       images: [
@@ -266,7 +269,7 @@ if (projectGrid) {
           <p class="eyebrow">${categoryLabel}</p>
           <h2 id="project-dialog-title">${project.title}</h2>
           <p class="project-number">${project.type}</p>
-          <p>Selected photographs from the completed project portfolio.</p>
+          <p>Portfolio images shown for this entry. The current listing does not document project status, brief, or service scope.</p>
         </div>
         <div class="project-detail__gallery">
           ${project.images.slice(1).map((image, index) => `<img src="${encodePath(image)}" alt="${project.title}, view ${index + 2}" loading="lazy" decoding="async">`).join("")}
@@ -280,11 +283,15 @@ if (projectGrid) {
     const visible = filter === "all" ? projects : projects.filter((project) => project.category === filter);
     projectGrid.innerHTML = visible.map((project, index) => {
       const categoryLabel = project.category === "interior" ? "Interior" : "Landscape";
+      const cardLink = project.slug
+        ? `<a class="project-card__button" href="./${project.slug}/" aria-label="View ${project.title} project details">`
+        : `<button class="project-card__button" type="button" data-project-index="${projects.indexOf(project)}" aria-label="Open ${project.title}">`;
+      const cardClose = project.slug ? "</a>" : "</button>";
       return `
         <figure class="project-card">
-          <button class="project-card__button" type="button" data-project-index="${projects.indexOf(project)}" aria-label="Open ${project.title}">
+          ${cardLink}
             <img src="${encodePath(project.images[0])}" alt="${project.title}, ${categoryLabel} project" loading="${index < 6 ? "eager" : "lazy"}" decoding="async">
-          </button>
+          ${cardClose}
           <figcaption>
             <span class="project-number">${String(projects.indexOf(project) + 1).padStart(2, "0")} — ${categoryLabel}</span>
             <h3>${project.title}</h3>

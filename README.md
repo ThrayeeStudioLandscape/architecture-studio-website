@@ -10,6 +10,8 @@ The original wordmark PNG has an opaque white background. The shared header now 
 - About: `/about-thrayee-studio/` (`/about/` redirects to this page)
 - Projects: `/projects/`
 - Services: `/services/`
+- Service detail pages: `/services/architecture-design-hyderabad/`, `/services/interior-design-hyderabad/`, `/services/landscape-design-hyderabad/`, `/services/design-and-execution/`
+- Project detail pages: `/projects/jubilee-hills-penthouse/`, `/projects/aparna-zenith/`, `/projects/gulmohar-residency/`
 - Portfolio: `/portfolio/`
 - Contact: `/contact/`
 - Terms: `/terms/`

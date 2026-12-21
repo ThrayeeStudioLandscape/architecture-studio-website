@@ -534,6 +534,7 @@ h3 {
   color: inherit;
   text-align: left;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .project-card__button img {
@@ -698,6 +699,119 @@ figure {
   max-width: 650px;
   margin: 0;
   color: var(--muted);
+}
+
+.service-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.service-detail-grid > article {
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+}
+
+.service-detail-grid h3 {
+  margin-bottom: 0.9rem;
+}
+
+.service-detail-grid p:last-child {
+  margin-bottom: 0;
+}
+
+.service-related,
+.service-project-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.service-related h2 {
+  grid-column: 1 / -1;
+}
+
+.service-related a,
+.service-project-links a {
+  display: block;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  color: var(--green);
+  text-decoration: none;
+}
+
+.service-related a:hover,
+.service-project-links a:hover {
+  border-color: var(--green);
+}
+
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.faq-list article {
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+
+.faq-list h3 {
+  margin-bottom: 0.6rem;
+}
+
+.faq-list p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.project-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-facts p {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+}
+
+.project-facts strong {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-disclosure {
+  max-width: 900px;
+  border-left: 2px solid var(--gold);
+  padding: 0.75rem 1rem;
+  background: var(--paper-deep);
+}
+
+.project-disclosure p {
+  margin: 0;
+}
+
+.project-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.project-gallery-grid figure {
+  margin: 0;
+}
+
+.project-gallery-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
 .service-grid {
@@ -1404,6 +1518,10 @@ figure {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .project-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .process-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1547,6 +1665,8 @@ figure {
   .discipline-grid,
   .project-grid,
   .service-grid,
+  .service-detail-grid,
+  .faq-list,
   .benefit-grid,
   .team-grid,
   .contact-grid,
@@ -1608,6 +1728,14 @@ figure {
 
   .project-filters button {
     margin-right: 0;
+  }
+
+  .project-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .project-gallery-grid {
+    grid-template-columns: 1fr;
   }
 
   .project-grid--portfolio .project-card,
