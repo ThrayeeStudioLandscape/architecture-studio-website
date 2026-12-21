@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Thrayee Studio | Architecture, Interior &amp; Landscape Design in Hyderabad</title>
     <meta name="description" content="A premium architecture and design studio specializing in sustainable outdoor spaces and seamless integration with architecture. Based in Hyderabad, India.">
-    <link rel="canonical" href="https://architecture-studio-website-nine.vercel.app/">
+    <link rel="canonical" href="https://thrayeestudio.com/">
+    <link rel="alternate" type="text/markdown" href="index.md">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Thrayee Studio | Architecture, Interior &amp; Landscape">
     <meta property="og:description" content="Architecture. Interior. Landscape. Three disciplines. One studio. One vision.">
-    <meta property="og:url" content="https://architecture-studio-website-nine.vercel.app/">
-    <meta property="og:image" content="https://architecture-studio-website-nine.vercel.app/assets/images/Logo/logo-primary.png">
+    <meta property="og:url" content="https://thrayeestudio.com/">
+    <meta property="og:image" content="https://thrayeestudio.com/assets/images/Logo/logo-primary.png">
     <meta name="theme-color" content="#f5f4ef">
     <link rel="icon" href="assets/images/Logo/favicon-32x32.png" type="image/png">
     <link rel="stylesheet" href="assets/css/site.css">
@@ -18,29 +19,104 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Thrayee Studio",
-        "url": "https://architecture-studio-website-nine.vercel.app/",
-        "image": "https://architecture-studio-website-nine.vercel.app/assets/images/Logo/logo-primary.png",
-        "description": "A premium architecture and design studio specializing in sustainable outdoor spaces and seamless integration with architecture.",
-        "telephone": "+91-96769-43498",
-        "email": "shruthi@thrayeestudio.in",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "603, Prabhath Signature, HMT Shathavahana Colony, Kukatpally",
-          "addressLocality": "Hyderabad",
-          "addressRegion": "Telangana",
-          "addressCountry": "IN"
-        },
-        "founder": {
-          "@type": "Person",
-          "name": "Shruthi Antharam"
-        },
-        "sameAs": [
-          "https://www.instagram.com/thrayee_studio/",
-          "https://www.facebook.com/profile.php?id=61555938359769",
-          "https://www.youtube.com/@thrayee-studio",
-          "https://www.linkedin.com/company/thrayee-studio"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://thrayeestudio.com/#organization",
+            "name": "Thrayee Studio",
+            "url": "https://thrayeestudio.com/",
+            "logo": "https://thrayeestudio.com/assets/images/Logo/logo-primary.png",
+            "email": "shruthi@thrayeestudio.com",
+            "telephone": "+91-96769-43498",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "603, Prabhath Signature, HMT Shathavahana Colony, Kukatpally",
+              "addressLocality": "Hyderabad",
+              "addressRegion": "Telangana",
+              "addressCountry": "IN"
+            },
+            "founder": {
+              "@type": "Person",
+              "name": "Shruthi Antharam"
+            },
+            "sameAs": [
+              "https://www.instagram.com/thrayee_studio/",
+              "https://www.facebook.com/profile.php?id=61555938359769",
+              "https://www.youtube.com/@thrayee-studio",
+              "https://www.linkedin.com/company/thrayee-studio"
+            ]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://thrayeestudio.com/#professional-service",
+            "name": "Thrayee Studio",
+            "url": "https://thrayeestudio.com/",
+            "image": "https://thrayeestudio.com/assets/images/Logo/logo-primary.png",
+            "description": "A Hyderabad architecture and design studio specializing in architecture, interior design, and landscape design.",
+            "telephone": "+91-96769-43498",
+            "email": "shruthi@thrayeestudio.com",
+            "provider": {
+              "@id": "https://thrayeestudio.com/#organization"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Hyderabad"
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Design services",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@id": "https://thrayeestudio.com/#architecture" } },
+                { "@type": "Offer", "itemOffered": { "@id": "https://thrayeestudio.com/#interior-design" } },
+                { "@type": "Offer", "itemOffered": { "@id": "https://thrayeestudio.com/#landscape-design" } }
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://thrayeestudio.com/#website",
+            "url": "https://thrayeestudio.com/",
+            "name": "Thrayee Studio",
+            "publisher": {
+              "@id": "https://thrayeestudio.com/#organization"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://thrayeestudio.com/#webpage",
+            "url": "https://thrayeestudio.com/",
+            "name": "Thrayee Studio | Architecture, Interior & Landscape Design in Hyderabad",
+            "isPartOf": {
+              "@id": "https://thrayeestudio.com/#website"
+            },
+            "about": {
+              "@id": "https://thrayeestudio.com/#organization"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://thrayeestudio.com/#architecture",
+            "name": "Architecture",
+            "provider": {
+              "@id": "https://thrayeestudio.com/#organization"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://thrayeestudio.com/#interior-design",
+            "name": "Interior Design",
+            "provider": {
+              "@id": "https://thrayeestudio.com/#organization"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://thrayeestudio.com/#landscape-design",
+            "name": "Landscape Design",
+            "provider": {
+              "@id": "https://thrayeestudio.com/#organization"
+            }
+          }
         ]
       }
     </script>
@@ -172,7 +248,7 @@
             <h2>Ready to begin your project?</h2>
             <p class="muted">We’d love to hear about your space, your vision, and your story. Every great project starts with a conversation.</p>
             <a class="button button--light" href="contact/">Start a conversation</a>
-            <p class="muted cta-contact">+91 96769 43498 · <a href="mailto:shruthi@thrayeestudio.in">shruthi@thrayeestudio.in</a></p>
+            <p class="muted cta-contact">+91 96769 43498 · <a href="mailto:shruthi@thrayeestudio.com">shruthi@thrayeestudio.com</a></p>
           </div>
         </div>
       </section>
@@ -214,13 +290,13 @@
           <div>
             <p class="footer-title">Explore</p>
             <nav class="footer-links" aria-label="Footer navigation">
-              <a href="./">Home</a><a href="about-thrayee-studio/">About</a><a href="portfolio/">Portfolio</a><a href="projects/">Projects</a><a href="services/">Services</a><a href="contact/">Contact</a>
+              <a href="./">Home</a><a href="about-thrayee-studio/">About</a><a href="portfolio/">Portfolio</a><a href="projects/">Projects</a><a href="services/">Services</a><a href="contact/">Contact</a><a href="terms/">Terms</a>
             </nav>
           </div>
           <div class="footer-contact">
             <p class="footer-title">Reach us</p>
             <p>603, Prabhath Signature, HMT Shathavahana Colony, Kukatpally, Hyderabad</p>
-            <p><a href="tel:+919676943498">+91 96769 43498</a><br><a href="mailto:shruthi@thrayeestudio.in">shruthi@thrayeestudio.in</a></p>
+            <p><a href="tel:+919676943498">+91 96769 43498</a><br><a href="mailto:shruthi@thrayeestudio.com">shruthi@thrayeestudio.com</a></p>
             <p><a href="https://wa.me/919676943498">WhatsApp</a></p>
             <p class="footer-title">Follow</p>
             <p><a href="https://www.instagram.com/thrayee_studio/">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61555938359769">Facebook</a> · <a href="https://www.youtube.com/@thrayee-studio">YouTube</a> · <a href="https://www.linkedin.com/company/thrayee-studio">LinkedIn</a></p>

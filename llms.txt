@@ -1,0 +1,23 @@
+# Thrayee Studio
+
+> Thrayee Studio is a Hyderabad, India design studio offering architecture, interior design, and landscape design for residential and commercial projects.
+
+## Key pages
+- [Home](https://thrayeestudio.com/)
+- [About](https://thrayeestudio.com/about-thrayee-studio/)
+- [Projects](https://thrayeestudio.com/projects/)
+- [Services](https://thrayeestudio.com/services/)
+- [Portfolio](https://thrayeestudio.com/portfolio/)
+- [Design styles](https://thrayeestudio.com/design-styles/)
+- [Contact](https://thrayeestudio.com/contact/)
+- [Terms of use](https://thrayeestudio.com/terms/)
+
+## Contact
+- Phone: +91 96769 43498
+- Email: shruthi@thrayeestudio.com
+- Location: Hyderabad, Telangana, India
+
+## Agent access
+- [Homepage in Markdown](https://thrayeestudio.com/index.md)
+- [MCP Server Card](https://thrayeestudio.com/.well-known/mcp/server-card.json)
+- MCP endpoint: https://architecture-studio-website-nine.vercel.app/api/mcp

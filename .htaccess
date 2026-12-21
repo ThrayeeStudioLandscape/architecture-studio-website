@@ -1,0 +1,16 @@
+AddType text/markdown .md
+
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/$" is_homepage
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Link "<https://thrayeestudio.com/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <https://thrayeestudio.com/index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=is_homepage
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} ^/$
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ /index.md [END]
+</IfModule>

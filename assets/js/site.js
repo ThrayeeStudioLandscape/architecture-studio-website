@@ -20,35 +20,40 @@ document.querySelectorAll("[data-current-year]").forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
 
-const contactForm = document.querySelector("[data-contact-form]");
+const modelContext = navigator.modelContext;
 
-if (contactForm instanceof HTMLFormElement) {
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+if (typeof modelContext?.registerTool === "function") {
+  const toolRegistration = modelContext.registerTool({
+    name: "get_thrayee_studio_information",
+    description: "Get information about Thrayee Studio, its design services, contact details, and key website pages.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        topic: {
+          type: "string",
+          enum: ["studio", "services", "contact", "pages"],
+          description: "The information to retrieve."
+        }
+      },
+      additionalProperties: false
+    },
+    execute: async ({ topic = "studio" } = {}) => {
+      const information = {
+        studio: "Thrayee Studio is an architecture, interior design, and landscape design studio based in Hyderabad, India.",
+        services: "Thrayee Studio offers architecture, interior design, and landscape design services for residential and commercial projects.",
+        contact: "Phone: +91 96769 43498. Email: shruthi@thrayeestudio.com. Address: 603, Prabhath Signature, HMT Shathavahana Colony, Kukatpally, Hyderabad.",
+        pages: "About: https://thrayeestudio.com/about-thrayee-studio/. Projects: https://thrayeestudio.com/projects/. Services: https://thrayeestudio.com/services/. Portfolio: https://thrayeestudio.com/portfolio/. Contact: https://thrayeestudio.com/contact/."
+      };
 
-    if (!contactForm.reportValidity()) return;
-
-    const formData = new FormData(contactForm);
-    const name = String(formData.get("name") ?? "");
-    const email = String(formData.get("email") ?? "");
-    const countryCode = String(formData.get("country_code") ?? "");
-    const phone = String(formData.get("phone") ?? "");
-    const message = String(formData.get("message") ?? "");
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${countryCode} ${phone}`,
-      "",
-      "Message:",
-      message
-    ].join("\n");
-    const query = new URLSearchParams({
-      subject: `Website enquiry from ${name}`,
-      body
-    });
-
-    window.location.href = `mailto:shruthi@thrayeestudio.in?${query.toString()}`;
+      return {
+        content: [{ type: "text", text: information[topic] || information.studio }]
+      };
+    }
   });
+
+  if (toolRegistration && typeof toolRegistration.catch === "function") {
+    toolRegistration.catch((error) => console.error("Could not register the Thrayee Studio WebMCP tool.", error));
+  }
 }
 
 const projectGrid = document.querySelector("[data-project-grid]");

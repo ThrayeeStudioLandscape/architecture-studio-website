@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "com.thrayeestudio.website",
+    "title": "Thrayee Studio",
+    "version": "1.0.0"
+  },
+  "description": "Read-only MCP tools for discovering Thrayee Studio, its design services, contact details, and public website pages.",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "endpoints": [
+    {
+      "url": "https://architecture-studio-website-nine.vercel.app/api/mcp",
+      "transport": "streamable-http"
+    }
+  ]
+}
